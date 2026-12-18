@@ -1,0 +1,15 @@
+# //mask
+
+## 描述 Description
+
+[筆刷](brush)專用遮罩。
+
+> **EN:** A mask for the held [brush](brush).
+
+## 用法 Usage
+
+手持該筆刷後輸入 `/mask [遮罩]`。
+
+- `[遮罩]`：見[遮罩 Mask](../../基礎%20Foundation/遮罩%20Mask)，可以控制哪些方塊會受到影響。
+
+> **EN:** `[mask]`: see [Mask](../../基礎%20Foundation/遮罩%20Mask) to control which blocks are affected.

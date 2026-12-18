@@ -1,0 +1,44 @@
+# FAWE 快速入門 Getting Started
+
+## 簡介 Introduction
+
+WorldEdit（WE）俗稱小木斧，是強大的建築輔助工具；FastAsyncWorldEdit（FAWE）則是效能更好、功能更多的 WE。
+
+> **EN:** WorldEdit (WE), commonly called the "wooden axe", is a powerful building tool. FastAsyncWorldEdit (FAWE) is a faster, more feature-rich version of WE.
+
+### 參考資料 References
+
+- [WorldEdit 7.2 documentation](<https://worldedit.enginehub.org/en/latest/quickstart/>)
+- [FastAsyncWorldEdit documentation](<https://intellectualsites.gitbook.io/fastasyncworldedit/>)
+
+## 四處移動 Getting Around
+
+拿出指南針，左鍵點擊方塊可以傳送，右鍵點擊牆壁可以穿牆。
+
+> **EN:** Hold a compass; left-click a block to teleport and right-click a wall to pass through it.
+
+## 進行選取 Making Selections
+
+拿出木斧，左鍵點擊選取點 1，右鍵點擊選取點 2；兩點對角線構成的長方體即為選取區。
+
+> **EN:** Hold the wooden axe; left-click to select point 1 and right-click to select point 2. The cuboid formed by the two diagonal points is the selection.
+
+## 操作選區 Region Operations
+
+正式操作前請先按 `F3` + `H`，將滑鼠移至背包中的方塊時會顯示詳細 ID。
+
+> **EN:** Before starting, press `F3` + `H` to show advanced tooltips with block IDs when hovering over blocks in your inventory.
+
+接下來可以對選區做以下操作：
+
+> **EN:** You can then perform these operations on the selection:
+
+1. `//set <方塊ID>`：將整個選區設為該方塊（方塊 ID 見[方塊資料格式](方塊資料格式%20Block%20Data%20Format)）。
+2. 變更的方塊不只一種時可用 `,` 分隔，如 `//set <方塊1>,<方塊2>`。
+3. 可進一步調整比例，如 `//set 80%<方塊1>,20%<方塊2>`。
+4. `//replace [方塊1] <方塊2>`：將選區內的方塊 1 替換成方塊 2。
+5. 替換與被替換的方塊也支援 `,`，如 `//replace <方塊A>,<方塊B> 80%<方塊1>,20%<方塊2>`。
+6. `//stack <數量>`：將整個選區朝你所看的方向堆疊 n 次。
+7. `//undo` 復原剛剛的操作，`//redo` 重做。
+
+> **EN:** 1. `//set <block ID>` sets the selection to that block (see [Block Data Format](方塊資料格式%20Block%20Data%20Format)). 2. Separate multiple blocks with `,`. 3. Adjust proportions such as `80%<block 1>,20%<block 2>`. 4. `//replace [block 1] <block 2>` replaces blocks. 5. Multiple blocks are supported with `,`. 6. `//stack <amount>` repeats the selection in the direction you face. 7. `//undo` undoes and `//redo` redoes.

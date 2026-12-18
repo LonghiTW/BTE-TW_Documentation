@@ -1,0 +1,29 @@
+# //sel
+
+## 描述 Description
+
+重置當前選區或選擇選取模式。
+
+> **EN:** Resets the current selection or chooses a selection mode.
+
+## 用法 Usage
+
+`//sel [-d] [選取模式]`
+
+別名 Aliases：`//deselect`、`//desel`、`//;`
+
+- `[-d]`：表 default，更改預設的選取模式。
+- `[選取模式]`：
+  1. `cuboid`：長方體選取模式（預設）。左右鍵決定長方體的對角點；`//sel cuboid` 可簡寫為 `//cub`（by [Builder's Utilities](../../../builders-utilities.md)）。
+  2. `extend`：展延型長方體選取模式。左右鍵決定對角點，接續右鍵則不斷展延長方體。
+  3. `poly`：角柱體選取模式。左鍵決定第一個角，接續右鍵依序決定其他角，柱高由所有角的最高點與最低點決定。
+  4. `convex`：多面體選取模式。左鍵決定第一個角，接續右鍵依序決定其他角；別名 `polyhedron`、`hull`；`//sel convex` 可簡寫為 `//con`（by [Builder's Utilities](../../../builders-utilities.md)）。
+  5. `cyl`：圓柱體選取模式。左鍵決定圓心，右鍵同時決定半徑與柱高。
+  6. `sphere`：球體選取模式。左鍵決定球心，右鍵決定半徑。
+  7. `ellipsoid`：橢球體選取模式。左鍵決定球心，右鍵決定長寬高。
+  8. `fuzzy`：模糊選取模式。選取所有相鄰且材質相同的方塊；左鍵決定起始位置與材質，右鍵新增更多選擇；別名 `magic`。
+
+> **EN:** `-d` changes the default mode. Modes: `cuboid` (default, left/right click opposite corners, alias `//cub`), `extend` (extends on further right-clicks), `poly` (prism from vertices), `convex` (polyhedron, aliases `polyhedron`/`hull`/`//con`), `cyl` (center then radius/height), `sphere` (center then radius), `ellipsoid` (center then radii), and `fuzzy` (adjacent matching blocks, alias `magic`).
+
+- 參考資料 Reference：[FAWE Selection](<https://intellectualsites.gitbook.io/fastasyncworldedit/basic-commands/selection>)
+- 展示影片 Demo：<https://imgur.com/a/uZV6neN.mp4>

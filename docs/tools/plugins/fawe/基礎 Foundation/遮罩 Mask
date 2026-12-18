@@ -1,0 +1,381 @@
+# 遮罩 Mask
+
+## 簡介 Introduction
+「遮罩」和「圖樣」一樣常用於WE的命令中。與「圖樣」不同的是，遮罩決定了哪些方塊將受到指令、筆刷等的影響。
+
+> **EN:** Masks, alongside patterns, are commonly used in WorldEdit commands. Unlike patterns, masks determine which blocks will be affected by commands, brushes, and so on.
+## 目錄 Contents
+
+- [遮罩的邏輯運算 Logical Connective on Mask](#遮罩的邏輯運算-logical-connective-on-mask)
+  - [反向遮罩 Negation Mask](#反向遮罩-negation-mask)
+  - [交集遮罩 Intersection Mask](#交集遮罩-intersection-mask)
+  - [聯集遮罩 Union Mask](#聯集遮罩-union-mask)
+- [方塊遮罩 Block Mask](#方塊遮罩-block-mask)
+  - [一般方塊遮罩 General Block Mask](#一般方塊遮罩-general-block-mask)
+  - [方塊類別遮罩 Block Category Mask](#方塊類別遮罩-block-category-mask)
+  - [方塊狀態遮罩 Block State Mask](#方塊狀態遮罩-block-state-mask)
+- [特殊遮罩 Special Mask](#特殊遮罩-special-mask)
+  - [生態域遮罩 Biome Mask](#生態域遮罩-biome-mask)
+  - [隨機雜訊遮罩 Random Noise Mask](#隨機雜訊遮罩-random-noise-mask)
+  - [單體雜訊遮罩 Simplex Noise Mask](#單體雜訊遮罩-simplex-noise-mask)
+- [條件遮罩 Condition Mask](#條件遮罩-condition-mask)
+  - [運算式遮罩 Expression Mask](#運算式遮罩-expression-mask)
+  - [角度遮罩 Angle Mask](#角度遮罩-angle-mask)
+  - [表面角度遮罩 Surface Angle Mask](#表面角度遮罩-surface-angle-mask)
+  - [~~中華民國~~角度變化率遮罩 ROC Angle Mask](#中華民國角度變化率遮罩-roc-angle-mask)
+  - [角度極值遮罩 Extrema Mask](#角度極值遮罩-extrema-mask)
+  - [八分球殼遮罩 Eighth Spherical Shell Mask](#八分球殼遮罩-eighth-spherical-shell-mask)
+- [特定遮罩 Specific Mask](#特定遮罩-specific-mask)
+  - [存在方塊遮罩 Existing Block Mask](#存在方塊遮罩-existing-block-mask)
+  - [固體方塊遮罩 Solid Block Mask](#固體方塊遮罩-solid-block-mask)
+  - [液體方塊遮罩 Liquid Block Mask](#液體方塊遮罩-liquid-block-mask)
+  - [表面遮罩 Surface Mask](#表面遮罩-surface-mask)
+  - [壁面遮罩 Wall Mask](#壁面遮罩-wall-mask)
+  - [區域遮罩 Region Masks](#區域遮罩-region-masks)
+  - [軸向平面遮罩 Axial Plane Mask](#軸向平面遮罩-axial-plane-mask)
+- [關聯遮罩 Relation Mask](#關聯遮罩-relation-mask)
+  - [垂向偏置遮罩 Vertical Offset Mask](#垂向偏置遮罩-vertical-offset-mask)
+  - [指定偏置遮罩 Specify Offset Mask](#指定偏置遮罩-specify-offset-mask)
+  - [鄰接遮罩 Adjacent Mask](#鄰接遮罩-adjacent-mask)
+  - [周邊遮罩 Beside Mask](#周邊遮罩-beside-mask)
+
+## 遮罩的邏輯運算 Logical Connective on Mask
+### 反向遮罩 Negation Mask
+* 描述：否定該遮罩，亦可以理解為保護該遮罩，僅影響遮罩以外的方塊。
+* 用法：`!<遮罩>`
+> <遮罩>：任意遮罩。
+* 範例：`//replace !dirt,stone,grass_block stone`
+> 將泥土、石頭或草地以外的任何方塊替換成石頭。
+
+> **EN:** Negate another mask. That is, it matches anything not matched by a different mask.
+> * Usage: `!<mask>`
+> > <mask>: Any mask.
+> * Example: `//replace !dirt,stone,grass_block stone`
+> > Replace any block that isn’t dirt, stone, or grass with stone.
+
+### 交集遮罩 Intersection Mask
+* 描述：同時滿足複數遮罩的條件。
+* 用法：`"<遮罩A> <遮罩B>"`或`<遮罩A>&<遮罩B>`
+> <遮罩>：任意遮罩。
+* 範例：`//mask "air #sel"`
+> 設定一個遮罩，限制目前筆刷只能修改選取區中的空氣。
+
+> **EN:** At the same time, the conditions for multiple masks are met.
+> * Usage: `”<mask A> <mask B>”` or `<mask A>&<mask B>`
+> > <mask>: Any mask.
+> * Example: `//mask "air #sel"`
+> > Setting a mask which restricts the current brush to modifying air blocks in your selection.
+
+### 聯集遮罩 Union Mask
+* 描述：滿足複數遮罩的任一條件。
+* 用法：`<遮罩A>,<遮罩B>`或`<遮罩A>|<遮罩B>`
+> <遮罩>：任意遮罩。
+* 範例：`//replace oak_fence,oak_fence_gate air`
+> 移除所有橡木柵欄與橡木柵欄門。
+
+> **EN:** Satisfies any of the conditions for multiple masks.
+> * Usage: `<mask A>,<mask B>`or `<mask A>|<mask B>`
+> > <mask>: Any mask.
+> * Example: `//replace oak_fence,oak_fence_gate air`
+> > Removing all oak fences, and oak fence gates.
+
+## 方塊遮罩 Block Mask
+### 一般方塊遮罩 General Block Mask
+* 描述：這是最簡單的一種遮罩形式，像圖樣一樣可以是單一方塊、複數方塊或者帶有狀態值的方塊。而不同的地方在於，方塊未輸入狀態值時泛指所有該方塊的所有狀態。
+* 用法：`<方塊ID>`
+> <方塊ID>：見[方塊資料格式](方塊資料格式%20Block%20Data%20Format)。
+* 範例：`//replace oak_fence[east=true] air`
+> 移除所有向東延伸的橡木柵欄。
+
+> **EN:** The simplest of masks, the block mask matches one or more blocks or block states. Just like the single block pattern, you can specify either a block type alone or a block type with any number of states specified. Unlike the pattern, masks will “fuzzy” match any value of the unspecified state(s).
+> * Usage: `<block id>`
+> > <block id>: Block data format.
+> * Example: `//replace oak_fence[east=true] air`
+> > Removing all oak fences that are attached on the east side.
+
+### 方塊類別遮罩 Block Category Mask
+* 描述：方塊類別或標籤也可以作為遮罩。類別遮罩將套用該類別中的任何方塊。
+* 用法：`##<標籤>`
+> <標籤>：資料包中的方塊[標籤](<https://minecraft.fandom.com/zh/wiki/%E6%A0%87%E7%AD%BE>)。
+* 範例：`//replace ##stairs air`
+> 移除任意樓梯。
+
+> **EN:** Block categories, or tags can also be used as masks. A category mask will match any block that is in that category.
+> * Usage: `##<tag>`
+> > <tag>: The block [tag](<https://minecraft.fandom.com/wiki/Tag>) in DataPack.
+> * Example: `//replace ##stairs air`
+> > Removing any stairs.
+
+### 方塊狀態遮罩 Block State Mask
+* 描述：此遮罩套用任何具有給定屬性值的方塊。它有兩種模式：寬鬆模式和嚴格模式。 在寬鬆模式下，它將會套用方塊狀態等於給定值的任何方塊，或甚至不具有這些屬性的方塊； 在嚴格模式下，它只會套用方塊狀態等於該值的方塊。
+* 用法：
+ * `^[方塊狀態=狀態值, ...]`(寬鬆模式)
+ * `^=[方塊狀態=狀態值, ...]`(嚴格模式)
+> [方塊狀態=狀態值]：見[方塊資料格式](方塊資料格式%20Block%20Data%20Format)。
+* 範例：`//replace ^=[open=false] air`
+> 移除所有關閉的門、柵欄門和地板門。
+
+> **EN:** This mask matches any block that has a property in a given value. It has two modes, lenient and strict. In lenient mode, it will match any block that has the given block states equal to the given value, or any block that does not even have those properties. In strict mode, it will only match blocks that have the block states equal to that value.
+> * Usage:
+>  * `^[state=value,...]`(lenient mode)
+>  * `^=[state=value,...]`(strict mode)
+> > [state=value]: Block data format.
+> * Example: `//replace ^=[open=false] air`
+> > Removing all closed doors, gates, and trapdoors.
+
+## 特殊遮罩 Special Mask
+### 生態域遮罩 Biome Mask
+* 描述：生態域遮罩將套用給定的生態域。
+* 用法：`$<生態域ID>`
+> <生態域ID>：生態域。
+
+> **EN:** The biome mask matches blocks with the given biome. The biome ID must be the namespaced ID, with `minecraft:` being optional for vanilla biomes, and mod IDs being required for mod-added biomes.
+> * Usage: `$<biome id>`
+> > <biome id>: Biome.
+
+### 隨機雜訊遮罩 Random Noise Mask
+* 描述：指定百分比創造隨機雜訊遮罩。
+* 用法：`[%<百分比>]`
+> <百分比>：指定**百分比**，不同於圖樣的`<權重>%`。
+* 範例：`//replace [%20]&2 252:13,moss_block`
+> 相當於`//replace 2 8%2,1%252:13,1%moss_block`，利用遮罩指定百分比可以讓指令更簡潔，亦可省去計算複數圖樣相對比例的麻煩。
+
+> **EN:** The noise mask can create random noise.
+> * Usage: `[%<percentage>]`
+> > <percentage>: The given **percentage** of blocks. Unlike the `<weight>%` in the pattern.
+> * Example: `//replace [%20]&2 252:13,moss_block`
+> > The equivalent of `//replace 2 8%2,1%252:13,1%moss_block` can be achieved by using masks to specify percentages. This makes the command more concise and eliminates the hassle of calculating the relative proportions of multiple patterns.
+
+### 單體雜訊遮罩 Simplex Noise Mask
+* 描述：創造單體雜訊遮罩。
+* 用法：`#simplex[<尺度>][<最小值>][<最大值>]`
+> <尺度>：單體雜訊的尺度，其決定了團塊的大小，推薦值為10。
+> <最小值>：單體雜訊灰階百分比的下限。
+> <最大值>：單體雜訊灰階百分比的上限。
+* 範例：`//gmask #simplex[5][30][50]`
+> 可以先簡單將其視為一種百分比遮罩，其比例即最大值與最小值的差(50-30=20)，近似於隨機雜訊遮罩`//gmask [%20]`。兩者最大的差異在於單體雜訊是依照函數計算出來的偽隨機，因此在同一選取區內，無論`//undo`並重新執行再多次指令也不會有任何不同的結果。至於此遮罩三個參數的具體效果，請參閱[雜訊](<>)。
+
+> **EN:** The mask can create simplex noise.
+> * Usage: `#simplex[<scale>][<min>][<max>]`
+> > <scale>: The scale of simplex noise which decides the size of clumps. Suggested value is 10.
+> > <min>: The lower limit of grayscale of simplex noise in percentage.
+> > <max>: The upper limit of grayscale of simplex noise in percentage.
+> * Example: `//gmask #simplex[5][30][50]`
+> > You can simply think of it as a kind of percentage mask, with the proportion being the difference between the maximum and minimum (50-30=20), which is similar to random noise mask `//gmask [%20]`. The biggest difference between the two is that the simplex noise is pseudo-random calculated by a function. Therefore, within the same selection, no matter how many times you `//undo` and re-execute the command, there will be no different results. For the specific effects of the three parameters of this mask, please refer to [Noise](<>).
+
+## 條件遮罩 Condition Mask
+### 運算式遮罩 Expression Mask
+* 描述：若遮罩有複雜的條件需要滿足，可以數學運算式來表示。
+* 用法：`=<運算式>`
+> <運算式>：[運算式](<https://worldedit.enginehub.org/en/latest/usage/other/expressions/>)。
+
+> **EN:** This mask can evaluate a mathematical expression upon each block.
+> * Usage: `=<expression>`
+> > <expression>: [Expression](<https://worldedit.enginehub.org/en/latest/usage/other/expressions/>).
+
+### 角度遮罩 Angle Mask
+* 描述：僅作用於指定坡度的地形。
+* 用法：`#angle[<最小值>][<最大值>][[-o]]`
+* 別名：`/`、`\`
+> <最小值>：斜率最小值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> <最大值>：斜率最大值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> [-o]：表overlay。作用範圍覆蓋於存在方塊上。
+* 範例：`//replace #angle[50d][80d] dirt`
+> 如圖1所示。
+
+> **EN:** Restrict to specific terrain angle.
+> * Usage: `#angle[<min>][<max>][[-o]]`
+> * Aliases: `/`, `\`
+> > <min>: The minimum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > <max>: The maximum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > [-o]: This flag will only overlay existing terrain.
+> * Example: `//replace #angle[50d][80d] dirt`
+> > Shown in figure 1.
+
+### 表面角度遮罩 Surface Angle Mask
+* 描述：僅作用於指定坡度的地形表面。與加上[-o]標籤的角度遮罩類似，但計算方式略有不同。
+* 用法：`#surfaceangle[<最小值>][<最大值>][[範圍]]`
+> <最小值>：斜率最小值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> <最大值>：斜率最大值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> [範圍]：決定覆蓋平滑度的偵測距離。未輸入時預設為1。
+* 範例：`//replace #surfaceangle[50d][80d][範圍] dirt`
+> 如圖2-1至2-3所示。
+
+> **EN:** Restrict to terrain surfaces with a specified slope. Similar to the angle mask with the [-o] tag, but with a slightly different calculation method.
+> * Usage: `#surfaceangle[<min>][<max>][range]]`
+> > <min>: The minimum of slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > <max>: The maximum of slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > [range]: The detected distance that determines the coverage smoothness. The default value is 1 if no input is provided.
+> * Example: `//replace #surfaceangle[50d][80d][range] dirt`
+> > Shown in figure 2-1 to 2-3.
+
+
+
+### ~~中華民國~~角度變化率遮罩 ROC Angle Mask
+* 描述：僅作用於指定坡度的斜率變化區附近。
+* 用法：`#roc[<最小值>][<最大值>][[-o]]`
+> <最小值>：斜率最小值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> <最大值>：斜率最大值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> [-o]：表overlay。作用範圍覆蓋於存在方塊上。
+* 範例：`//replace #roc[50d][80d] dirt`
+> 如圖3所示。
+
+> **EN:** Restrict to near area of specific slope changes in the terrain.
+> * Usage: `#roc[<min>][<max>][[-o]]`
+> > <min>: The minimum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > <max>: The maximum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > [-o]: This flag will only overlay existing terrain.
+> * Example: `//replace #roc[50d][80d] dirt`
+> > Shown in figure 3.
+
+### 角度極值遮罩 Extrema Mask
+* 描述：類似角度變化率遮罩，但僅作用於變化區的極值位置，即範圍更小。
+* 用法：`#extrema[<最小值>][<最大值>][[-o]]`
+> <最小值>：斜率最小值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> <最大值>：斜率最大值。斜率即升高與底股的比值，若要以角度表示需在數值後方加上`d`。
+> [-o]：表overlay。作用範圍覆蓋於存在方塊上。
+* 範例：`//replace #extrema[50d][80d] dirt`
+> 如圖4所示。
+
+> **EN:** Similar to roc angle mask, but it restricts to near specific terrain extrema within the change region, making the coverage area smaller.
+> * Usage: `#extrema[<min>][<max>][[-o]]`
+> > <min>: The minimum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > <max>: The maximum slope. The slope is defined as the rise over run. If you want to express it in angle, you need to add `d` after the value.
+> > [-o]: This flag will only overlay existing terrain.
+> * Example: `//replace #extrema[50d][80d] dirt`
+> > Shown in figure 4.
+
+### 八分球殼遮罩 Eighth Spherical Shell Mask
+* 描述：以選區內座標最小處作為原點，影響指定內外徑中間的方塊。
+* 用法：`{[<內徑>][<外徑>]`
+> <內徑>：作用球殼的內徑。
+> <外徑>：作用球殼的外徑。
+* 範例：`//replace {[20][25] stone`
+> 如圖5所示。
+
+> **EN:** Taking the smallest coordinate point in the selection as the initial block, then restrict blocks to within a specific radius range.
+> * Usage: `{[<min>][<max>]`
+> > <min>: Inner diameter of spherical shell.
+> > <max>: Outer diameter of spherical shell.
+> * Example: `//replace {[20][25] stone`
+> > Shown in figure 5.
+
+## 特定遮罩 Specific Mask
+### 存在方塊遮罩 Existing Block Mask
+* 描述：適用於非空氣的任何方塊，但與`!0`略有不同。
+* 用法：`#existing`
+
+> **EN:** The mask will match any blocks that aren’t air. Note that this isn’t the same as `!air`, since the game actually has multiple types or air that it uses in some cases.
+> * Usage: `#existing`
+### 固體方塊遮罩 Solid Block Mask
+* 描述：適用於被視為「固體」的方塊，也就是實體(例如玩家)無法穿過的方塊。
+* 用法：`#solid`
+
+> **EN:** The mask will match any blocks that are considered “solid”. That is - blocks that restrict entities (such as players) from moving through them.
+> * Usage: `#solid`
+### 液體方塊遮罩 Liquid Block Mask
+* 描述：適用於被視為「液體」的方塊。
+* 用法：`#liquid`
+
+> **EN:** The mask will match any blocks that are considered “liquid”.
+> * Usage: `#liquid`
+### 表面遮罩 Surface Mask
+* 描述：適用於物體表面，即其中一面暴露於空氣的任何方塊。
+* 用法：`#surface`或`#exposed`
+
+> **EN:** The surface mask matches blocks that are exposed to air on at least one face. This means it’ll match only the surface of an object, nothing fully occluded by other blocks.
+> * Usage: `#surface` or `#exposed`
+### 壁面遮罩 Wall Mask
+* 描述：適用於物體壁面，即東南西北暴露於空氣的任何方塊。
+* 用法：`#wall`
+
+> **EN:** The wall mask matches blocks that are exposed to air in n,e,s,w.
+> * Usage: `#wall`
+
+### 區域遮罩 Region Masks
+* 描述：僅作用於選取區內的範圍，主要供筆刷使用。有分為靜態與動態兩種模式：在靜態模式下，僅影響使用此遮罩前所選取的區域，若欲更換影響範圍則需重新選取並再次輸入遮罩指令；在動態模式下，影響範圍會即時更新成當前的選取區。
+* 用法：
+`#region`、`#sel`或`#selection`(靜態模式)
+`#dregion`、`#dsel`或`#dselection`(動態模式，d表dynamic)
+
+> **EN:** While it doesn’t make sense for commands like replace, setting a region mask can be very useful for using brushes inside a limited area. The region mask has two modes, static and dynamic. In static mode, it will make a copy of your region at the time you run the command and use that as the mask. In dynamic mode, it will always stay updated with your current selection.
+> * Usage: 
+> `#region`, `#sel`,or `#selection` (static mode)
+> `#dregion`, `#dsel`,or `#dselection` (dynamic mode)
+### 軸向平面遮罩 Axial Plane Mask
+* 描述：僅作用於x、y、z三軸分別為0的三個平面上。相當於運算式遮罩的`=x==0`、`=y==0`、`=z==0`。因限制值為0，不如運算式遮罩實用。
+* 用法：`#xaxis`、`#yaxis`或`#zaxis`(分別為三個軸向的平面遮罩)
+
+> **EN:** Restrict on the three planes where the x, y, and z axes are 0 respectively. Equivalent to `=x==0`, `=y==0`, `=z==0` of expression mask. Since it limits the value to 0, it is not as practical as an expression mask.
+> * Usage: `#xaxis`, `#yaxis` or `#zaxis` (plane masks in three axes respectively)
+
+## 關聯遮罩 Relation Mask
+### 垂向偏置遮罩 Vertical Offset Mask
+* 描述：作用範圍偏置到特定遮罩的上方或下方。
+* 用法：
+ * `>[遮罩]`(向上偏置)
+ * `<[遮罩]`(向下偏置)
+-# (此處遮罩為必要項，但為避免與遮罩符號重複，暫以[遮罩]代替<遮罩>)
+> <遮罩>：任意遮罩。亦包含此遮罩本身，也就是可以`<<[遮罩]`表示作用於`<[遮罩]`下方的方塊，即原遮罩下方2格的方塊。
+* 範例：`//gmask <<stone`
+> 只更動石頭下方2格的方塊，相當於`//gmask =queryRel(0,-2,0,1,0)`。
+
+> **EN:** This mask will match blocks that are above or below the other mask.
+> * Usage: 
+>  * `>[mask]` (overlay)
+>  * `<[mask]` (underlay)
+> -# (Mask is required here, but to avoid symbol duplication, [mask] is temporarily used instead of <mask>)
+> > <mask>: Any mask. It also includes the mask itself, so, `<<[mask]` can be used to represent the block acting on `<[mask]`, that is, the block 2 blocks below the original mask.
+> * Example: `//gmask <<stone`
+> > Only edit blocks with stone two blocks below, equivalent to `//gmask =queryRel(0,-2,0,1,0)`.
+
+### 指定偏置遮罩 Specify Offset Mask
+* 描述：作用範圍偏置到特定遮罩的指定方位。
+* 用法：`#offset[<dx>][<dy>][<dz>][<遮罩>]`
+> <dx>、<dy>、<dz>：相對[座標](<>)。x為東西向，y為高低向，z為南北向。
+> <遮罩>：任意遮罩。
+* 範例：`//gmask #offset[0][-2][0][stone]`
+> 只更動石頭下方2格的方塊，相當於`//gmask =queryRel(0,-2,0,1,0)`。
+
+> **EN:** This mask will match blocks located at the specified orientation of another mask.
+> * Usage: `#offset[<dx>][<dy>][<dz>][<mask>]`
+> > <dx>, <dy>, <dz>: Relative [coordinates](<>) in Minecraft.
+> > <mask>: Any mask.
+> * Example: `//gmask #offset[0][-2][0][stone]`
+> > Only edit blocks with stone two blocks below, equivalent to `//gmask =queryRel(0,-2,0,1,0)`.
+
+### 鄰接遮罩 Adjacent Mask
+* 描述：指定與特定遮罩鄰接的面數，僅影響與之匹配的方塊。
+* 用法：`~[<遮罩>][<最小值>][[最大值]]`
+> <遮罩>：任意遮罩。 
+> <最小值>：鄰接面數的最小值，下限為1。
+> [最大值]：鄰接面數的最小值，上限為6。
+* 範例：`~[air][1][6]`
+> 與空氣相鄰1~6面的方塊，相當於`#surface`。
+
+> **EN:** This mask will match other masks of blocks with the same number of adjacent faces as specified.
+> * Usage: `~[<mask>][<min>][[max]]`
+> > <mask>: Any mask.
+> > <min>: The minimum of adjacent faces. The lower limit is 1.
+> > [max]: The maximum of adjacent faces. The upper limit is 6.
+> * Example: `~[air][1][6]`
+> > The blocks adjacent to the air on faces 1 to 6, equivalent to `#surface`.
+
+### 周邊遮罩 Beside Mask
+* 描述：與鄰接遮罩相似，但僅考慮前後左右4個面。
+* 用法：`#beside[<遮罩>][<最小值>][[最大值]]`
+* 別名：`|`
+> <遮罩>：任意遮罩。
+> <最小值>：周邊面數的最小值，下限為1。
+> [最大值]：周邊面數的最小值，上限為4。
+* 範例：`|[air][1][4]`
+> 周邊1~4面與空氣相鄰的方塊，相當於`#wall`。
+
+> **EN:** This mask will match other masks of blocks with the same number of beside faces as specified. Similar to adjacency masking, but top and bottom sides are not considered.
+> * Usage: `#beside[<mask>][<min>][[max]]`
+> * Alias: `|`
+> > <mask>: Any mask.
+> > <min>: The minimum of beside faces. The lower limit is 1.
+> > [max]: The maximum of beside faces. The upper limit is 4.
+> * Example: `|[air][1][4]`
+> > The blocks adjacent to the air on sides 1 to 4, equivalent to `#wall`.

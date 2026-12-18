@@ -1,0 +1,18 @@
+# //copy
+
+## 描述 Description
+
+將選取區內的方塊複製到剪貼簿中。
+
+> **EN:** Copies blocks in the selection to the clipboard.
+
+## 用法 Usage
+
+`//copy [-e] [-m <遮罩>]`
+
+- `[-e]`：表 entity，連同實體一起複製。
+- `[-m <遮罩>]`：表 mask。設置[遮罩 Mask](../../基礎%20Foundation/遮罩%20Mask)，僅複製與遮罩匹配的方塊，不符的將替換為空氣。
+
+> **EN:** `-e` copies entities too. `-m <mask>` uses a [Mask](../../基礎%20Foundation/遮罩%20Mask) to copy only matching blocks; non-matching blocks become air.
+
+> **注 Note:** 複製與貼上都會依照你與副本的相對位置。Copy and paste preserve your relative position to the copy.

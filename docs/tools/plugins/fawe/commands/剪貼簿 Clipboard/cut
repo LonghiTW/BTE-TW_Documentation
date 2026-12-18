@@ -1,0 +1,17 @@
+# //cut
+
+## 描述 Description
+
+將選取區內的方塊剪下到剪貼簿中。
+
+> **EN:** Cuts blocks in the selection to the clipboard.
+
+## 用法 Usage
+
+`//cut [填充方塊]`
+
+- `[填充方塊]`：以特定方塊填充因剪下而產生的空缺，未指定時預設為空氣。
+
+> **EN:** `[fill block]` fills the gap left by cutting; defaults to air.
+
+> **注 Note:** 剪下與貼上都會依照你與副本的相對位置。Cut and paste preserve your relative position to the copy.

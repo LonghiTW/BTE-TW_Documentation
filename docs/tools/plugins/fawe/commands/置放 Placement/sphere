@@ -1,0 +1,18 @@
+# //sphere
+
+## 描述 Description
+
+以自身為球心生成一個球體。
+
+> **EN:** Generates a sphere centered on your position.
+
+## 用法 Usage
+
+`//sphere [-h] <圖樣> <半徑> [提高與否]`
+
+- `[-h]`：表 hollow，僅生成外殼。亦可直接使用 `//hsphere <圖樣> <半徑> [提高與否]`。
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：球體的半徑。預設為正球體，僅需輸入一值；若要生成橢球體，輸入 `<東西向半徑值>,<高低向半徑值>,<南北向半徑值>`。
+- `[提高與否]`：輸入 `true` 可將球體底部提高到放置位置。
+
+> **EN:** `-h` generates a hollow shell (or use `//hsphere`). `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern). `<radius>` is one value for a sphere or three values for an ellipsoid. `true` raises the sphere's bottom to the placement position.

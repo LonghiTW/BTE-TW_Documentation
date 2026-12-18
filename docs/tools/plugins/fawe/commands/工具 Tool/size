@@ -1,0 +1,15 @@
+# //size
+
+## 描述 Description
+
+變更[筆刷](brush)的尺寸，不用重打整串筆刷指令。
+
+> **EN:** Changes the [brush](brush) size without retyping the full brush command.
+
+## 用法 Usage
+
+手持該筆刷後輸入 `/size <尺寸>`。
+
+- `<尺寸>`：即圓柱體筆刷或球體筆刷的半徑。
+
+> **EN:** `<size>`: radius of the cylinder or sphere brush.

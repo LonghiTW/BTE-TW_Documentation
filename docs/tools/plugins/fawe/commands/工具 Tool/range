@@ -1,0 +1,15 @@
+# //range
+
+## 描述 Description
+
+變更[筆刷](brush)的作用範圍。超出範圍的情況，筆刷會直接在空中作用。
+
+> **EN:** Changes the [brush](brush) range. Outside the range, the brush acts in mid-air.
+
+## 用法 Usage
+
+手持該筆刷後輸入 `/range <距離>`。
+
+- `<距離>`：要作用的距離範圍。
+
+> **EN:** `<distance>`: the effective range.

@@ -1,0 +1,16 @@
+# //undo
+
+## 描述 Description
+
+（從操作歷程中）復原先前的操作。
+
+> **EN:** Undoes previous actions from history.
+
+## 用法 Usage
+
+`//undo [次數] [玩家]`
+
+- `[次數]`：要執行的次數，上限為操作歷程的記錄。
+- `[玩家]`：針對指定玩家的操作。
+
+> **EN:** `[times]`: number of times to undo, limited by history. `[player]`: target a specific player's actions.

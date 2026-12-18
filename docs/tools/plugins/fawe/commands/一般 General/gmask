@@ -1,0 +1,15 @@
+# //gmask
+
+## 描述 Description
+
+設置全域遮罩。
+
+> **EN:** Sets the global mask.
+
+## 用法 Usage
+
+`//gmask [遮罩]`
+
+- `[遮罩]`：見[遮罩 Mask](../../基礎%20Foundation/遮罩%20Mask)，可以控制哪些方塊會受到影響。
+
+> **EN:** `[mask]`: see [Mask](../../基礎%20Foundation/遮罩%20Mask) to control which blocks are affected.

@@ -1,0 +1,25 @@
+# //expand
+
+## 描述 Description
+
+擴張選取區域。
+
+> **EN:** Expands the selection.
+
+## 用法 Usage
+
+### `//expand <數量> [反向數量] [方向]`
+
+- `<數量>`：要擴張的數量。
+- `[反向數量]`：相反於前述方向所要擴張的數量。
+- `[方向]`：作用的方向，見[座標系統](../../基礎%20Foundation/方向/座標系統)。可用逗號 `,` 分隔要同時作用的複數方向。
+
+> **EN:** `<amount>` to expand. `[reverse amount]` expands in the opposite direction. `[direction]` see [Coordinate System](../../基礎%20Foundation/方向/座標系統); comma-separate multiple directions.
+
+### `//expand vert [高度]`
+
+將選取區擴張至天頂與地底。
+
+- `[高度]`：要垂直擴張的數量。相當於 `//outset -v [高度]`，參閱 [`//outset`](../選取區%20Selection/outset)。
+
+> **EN:** Expands vertically to the build limits. `[height]` equals `//outset -v [height]`; see [`//outset`](../選取區%20Selection/outset).

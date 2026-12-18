@@ -1,0 +1,17 @@
+# //line
+
+## 描述 Description
+
+在選取點間畫線，僅適用於長方體（cuboid）選取器。
+
+> **EN:** Draws a line between selection points; only works with the cuboid selector.
+
+## 用法 Usage
+
+`//line [-h] <圖樣> [粗細]`
+
+- `[-h]`：表 hollow，僅生成外殼。
+- `<圖樣>`：要設置的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `[粗細]`：線條的粗細。
+
+> **EN:** `-h` generates a hollow shell. `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern). `[thickness]` sets line thickness.

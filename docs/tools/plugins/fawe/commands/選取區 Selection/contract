@@ -1,0 +1,17 @@
+# //contract
+
+## 描述 Description
+
+收縮選取區域。
+
+> **EN:** Contracts the selection.
+
+## 用法 Usage
+
+`//contract <數量> [反向數量] [方向]`
+
+- `<數量>`：要收縮的數量。
+- `[反向數量]`：相反於前述方向所要收縮的數量。
+- `[方向]`：作用的方向，見[座標系統](../../基礎%20Foundation/方向/座標系統)。可用逗號 `,` 分隔要同時作用的複數方向。
+
+> **EN:** `<amount>` to contract. `[reverse amount]` contracts in the opposite direction. `[direction]` see [Coordinate System](../../基礎%20Foundation/方向/座標系統); comma-separate multiple directions.

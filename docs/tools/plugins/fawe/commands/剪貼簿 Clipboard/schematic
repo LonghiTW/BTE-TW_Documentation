@@ -1,0 +1,25 @@
+# //schematic
+
+## 描述 Description
+
+將剪貼簿中的內容導出為「方塊圖檔」的檔案，可縮寫為 `//schem`。
+
+> **EN:** Exports clipboard contents as a schematic file; alias `//schem`.
+
+## 用法 Usage
+
+### `//schem save [格式] <檔名>`
+
+- `[格式]`：要儲存的檔案格式，有 `mcedit`、`schematic` 或 `mce`。
+- `<檔名>`：要儲存的檔案名稱。
+
+> **EN:** Saves with the given format (`mcedit`, `schematic`, or `mce`) and file name.
+
+### `//schem load [格式] <檔名>`
+
+- `[格式]`：要載入的檔案格式，有 `mcedit`、`schematic` 或 `mce`。
+- `<檔名>`：要載入的檔案名稱。
+
+> **EN:** Loads a file with the given format and file name.
+
+示範 Demo：<https://imgur.com/FXMgOwJ?r.mp4>

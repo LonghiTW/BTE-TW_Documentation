@@ -1,0 +1,17 @@
+# //repl
+
+## 描述 Description
+
+方塊替換工具。左鍵點擊方塊可將其設定為新的圖樣，右鍵點擊方塊可將其替換為設定的圖樣。
+
+> **EN:** Block replacement tool. Left-click a block to set it as the new pattern; right-click a block to replace it with the set pattern.
+
+## 用法 Usage
+
+手持物品（item）後輸入 `/repl <方塊ID>`。
+
+- `<方塊ID>`：見[方塊資料格式](../../基礎%20Foundation/方塊資料格式%20Block%20Data%20Format)，要替換的方塊。
+
+> **EN:** `<block ID>`: the block to replace, see [Block Data Format](../../基礎%20Foundation/方塊資料格式%20Block%20Data%20Format).
+
+示範 Demo：<https://cdn.discordapp.com/attachments/808388475275575326/854681917228056576/repl.mp4>

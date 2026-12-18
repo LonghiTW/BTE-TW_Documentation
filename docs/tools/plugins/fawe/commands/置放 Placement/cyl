@@ -1,0 +1,18 @@
+# //cyl
+
+## 描述 Description
+
+以自身為圓心生成一個圓柱體。
+
+> **EN:** Generates a cylinder centered on your position.
+
+## 用法 Usage
+
+`//cyl [-h] <圖樣> <半徑> [高度]`
+
+- `[-h]`：表 hollow，僅生成外殼。亦可直接使用 `//hcyl <圖樣> <半徑> [高度]`。
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：圓柱體的半徑。預設為正圓，僅需輸入一值；若要生成橢圓，輸入 `<東西向半徑值>,<南北向半徑值>`。
+- `[高度]`：圓柱體的高度，未指定時預設為 1（平面圓形）。
+
+> **EN:** `-h` generates a hollow shell (or use `//hcyl`). `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern). `<radius>` is a single value for a circle or `<east-west>,<north-south>` for an ellipse. `[height]` defaults to 1 (a flat circle).

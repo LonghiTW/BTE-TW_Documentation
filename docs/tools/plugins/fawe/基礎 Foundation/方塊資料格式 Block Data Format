@@ -1,0 +1,35 @@
+# 方塊資料格式 Block Data Format
+
+## 簡介 Introduction
+
+Minecraft 1.13 大幅變革了方塊資料，稱為「[扁平化](<https://zh.minecraft.wiki/Java%E7%89%881.13/%E6%89%81%E5%B9%B3%E5%8C%96>)」。之後新增的方塊不再有數字 ID，僅有英文 ID；原本 0～15 的資料值也變更為更細緻的**方塊狀態**。但輸入舊的數字 ID，WE 或 FAWE 仍可使用。
+
+> **EN:** Minecraft 1.13 significantly changed block data in "[The Flattening](<https://minecraft.wiki/Java_Edition_1.13/Flattening>)". New blocks use string IDs instead of numeric IDs, and the old 0–15 data values were replaced with detailed **block states**. Old numeric IDs still work with WE/FAWE.
+
+## 方塊種類 Block Types
+
+`F3 + H` 可顯示更詳細的提示。
+
+> **EN:** `F3 + H` shows advanced tooltips.
+
+將滑鼠移至背包中的方塊上，會看到以下格式：
+
+> **EN:** Hover over a block in your inventory to see:
+
+``
+minecraft:方塊種類/block_type
+``
+
+以橡木原木為例，包含**命名空間** `minecraft` 與**方塊種類** `oak_log`。
+
+> **EN:** For example, Oak Log uses the namespace `minecraft` and block type `oak_log`.
+
+## 方塊狀態 Block States
+
+[方塊狀態](<https://zh.minecraft.wiki/w/%E6%96%B9%E5%A1%8A%E7%8B%80%E6%85%8B?variant=zh-tw>)進一步定義方塊的外觀和行為，相當於扁平化前的[資料值](<https://zh.minecraft.wiki/Java%E7%89%88%E6%95%B8%E6%93%9A%E5%80%BC#%E6%96%B9%E5%A1%8A%E7%8B%80%E6%85%8B>)。
+
+> **EN:** [Block states](<https://minecraft.wiki/Block_states>) further define a block's appearance and behavior, similar to pre-flattening [data values](<https://minecraft.wiki/w/Java_Edition_data_values>).
+
+方塊狀態種類繁多，有需求請查詢[百科](<https://zh.minecraft.wiki/>)，或使用除錯棒調整狀態。
+
+> **EN:** There are many block states; refer to the [Wiki](<https://minecraft.wiki/>) or use the debug stick to adjust them.

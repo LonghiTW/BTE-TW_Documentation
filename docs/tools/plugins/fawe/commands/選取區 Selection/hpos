@@ -1,0 +1,16 @@
+# //hpos
+
+## 描述 Description
+
+選取準心指向的方塊（遠程）。
+
+> **EN:** Selects the block you are looking at from a distance.
+
+## 用法 Usage
+
+- `//hpos1`：設為第 1 點（相當於左鍵選取）。
+- `//hpos2`：設為第 2 點（相當於右鍵選取）。
+
+> **EN:** `//hpos1` sets point 1 (left-click); `//hpos2` sets point 2 (right-click).
+
+- 參考資料 Reference：[FAWE Selection](<https://intellectualsites.gitbook.io/fastasyncworldedit/basic-commands/selection>)

@@ -1,0 +1,16 @@
+# //setbiome
+
+## 描述 Description
+
+設置選取區或當前方塊的生態域，預設為選取區。需要重新載入才看得到修改。
+
+> **EN:** Sets the biome of the selection or current block (default: selection). Reload to see changes.
+
+## 用法 Usage
+
+`//setbiome [-p] <生態域>`
+
+- `[-p]`：表 position，以你當前的位置來設置。
+- `<生態域>`：見[生態域 Biome](../../基礎%20Foundation/生態域%20Biome)，選擇要設置的生態域種類。
+
+> **EN:** `-p` sets the biome at your current position. `<biome>`: see [Biome](../../基礎%20Foundation/生態域%20Biome).

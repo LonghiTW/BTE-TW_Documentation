@@ -1,0 +1,19 @@
+# //paste
+
+## 描述 Description
+
+貼上剪貼簿中的內容。
+
+> **EN:** Pastes the clipboard contents.
+
+## 用法 Usage
+
+`//paste [-aos]`
+
+- `[-a]`：表 air，忽略空氣方塊。
+- `[-o]`：表 origin，貼回當初複製／剪下的位置。
+- `[-s]`：表 selection，自動選取貼上的區域。
+
+> **EN:** `-a` ignores air blocks. `-o` pastes at the original copied/cut position. `-s` selects the pasted area automatically.
+
+> **注 Note:** 複製／剪下與貼上都會依照你與副本的相對位置。Copy/cut and paste preserve your relative position to the copy.

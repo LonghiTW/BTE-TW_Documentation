@@ -1,0 +1,15 @@
+# //flip
+
+## 描述 Description
+
+翻轉（鏡射）剪貼簿中的內容。
+
+> **EN:** Flips (mirrors) the clipboard contents.
+
+## 用法 Usage
+
+`//flip [方向]`
+
+- `[方向]`：作用的方向，見[座標系統](../../基礎%20Foundation/方向/座標系統)。
+
+> **EN:** `[direction]`: see [Coordinate System](../../基礎%20Foundation/方向/座標系統).

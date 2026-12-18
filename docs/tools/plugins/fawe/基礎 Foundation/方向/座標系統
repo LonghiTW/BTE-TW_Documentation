@@ -1,0 +1,47 @@
+# 座標系統 Coordinate System
+
+WE 指令預設的作用方向為玩家視角望向的地方；若要指定特定方向，可輸入方向名稱或代號，分為絕對方向與個人方向。
+
+> **EN:** WorldEdit commands default to the direction you are looking. To specify a direction, use a name or abbreviation—either absolute or relative.
+
+## 絕對方向 Absolute Directions
+
+基於 Minecraft 世界座標的方位。
+
+> **EN:** Based on Minecraft world coordinates.
+
+| 方向 Direction | 代號 Aliases |
+|---|---|
+| 東 East | `e`、`east` |
+| 西 West | `w`、`west` |
+| 南 South | `s`、`south` |
+| 北 North | `n`、`north` |
+| 上 Up | `u`、`up` |
+| 下 Down | `d`、`down` |
+
+## 個人方向 Relative Directions
+
+相對於玩家面朝的方向。
+
+> **EN:** Relative to the direction the player is facing.
+
+| 方向 Direction | 代號 Aliases |
+|---|---|
+| 前 Front | `f`、`front`、`me` 或省略 or omitted |
+| 後 Back | `b`、`back` |
+| 左 Left | `l`、`left` |
+| 右 Right | `r`、`right` |
+
+## 座標系統 Coordinate System
+
+Minecraft 世界座標由三個絕對座標（X, Y, Z）組成。
+
+> **EN:** Minecraft world coordinates form a right-handed Cartesian system (X, Y, Z).
+
+- X 軸為東西向，正方向為東。X is east-west; positive is east.
+- Y 軸為高低向，正方向為上。Y is vertical; positive is up.
+- Z 軸為南北向，正方向為南。Z is north-south; positive is south.
+
+三軸形成右手座標系：右手前伸、掌心朝左為 X 正向（東），拇指朝上為 Y 正向（上），食指朝前為 Z 正向（南）。遊戲中也可放置向日葵輔助判斷方向，花朵永遠面向東方。
+
+> **EN:** To remember the axes: extend your right hand—palm to the left is +X (east), thumb up is +Y (up), index finger forward is +Z (south). Sunflowers always face east and can be used as a direction marker.

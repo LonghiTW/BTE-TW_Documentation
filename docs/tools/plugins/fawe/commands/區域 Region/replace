@@ -1,0 +1,16 @@
+# //replace
+
+## 描述 Description
+
+將選取區中的所有方塊替換為另一種方塊，可縮寫為 `//re`。
+
+> **EN:** Replaces blocks in the selection; alias `//re`.
+
+## 用法 Usage
+
+`//re [遮罩] <圖樣>`
+
+- `[遮罩]`：要被替換的[方塊遮罩 Mask](../../基礎%20Foundation/遮罩%20Mask)，未指定時預設使用 `#existing` 遮罩。
+- `<圖樣>`：要替換的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+
+> **EN:** `[mask]` is the [Mask](../../基礎%20Foundation/遮罩%20Mask) of blocks to replace (default `#existing`). `<pattern>` is the replacement [block pattern](../../基礎%20Foundation/圖樣%20Pattern).

@@ -1,0 +1,17 @@
+# //outset
+
+## 描述 Description
+
+向所有方向外擴選取區域。
+
+> **EN:** Expands the selection in all directions.
+
+## 用法 Usage
+
+`//outset [-hv] <數量>`
+
+- `<數量>`：要外擴的數量。
+- `[-h]`：表 horizontal，僅擴張水平方向。
+- `[-v]`：表 vertical，僅擴張垂直方向。
+
+> **EN:** `<amount>` to outset. `-h` horizontal only; `-v` vertical only.

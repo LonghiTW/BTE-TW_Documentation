@@ -1,0 +1,15 @@
+# //fast
+
+## 描述 Description
+
+快速模式開關。
+
+> **EN:** Toggles fast mode.
+
+## 用法 Usage
+
+`//fast`
+
+啟用後，透過 WE 做出的修改會繞過方塊更新檢測直接儲存，但需要重新載入才看得到修改。
+
+> **EN:** While enabled, changes made with WorldEdit bypass block update checks and save directly. Reload the world to see the changes.

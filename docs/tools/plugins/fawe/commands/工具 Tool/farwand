@@ -1,0 +1,13 @@
+# //farwand
+
+## 描述 Description
+
+遠程選取工具。左鍵相當於 `//hpos1`，右鍵相當於 `//hpos2`。
+
+> **EN:** Long-range selection tool. Left-click acts as `//hpos1`; right-click acts as `//hpos2`.
+
+## 用法 Usage
+
+手持物品（item）後輸入 `/farwand`。
+
+> **EN:** Hold an item and run `/farwand`.

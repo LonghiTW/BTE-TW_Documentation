@@ -1,0 +1,17 @@
+# //inset
+
+## 描述 Description
+
+向所有方向內縮選取區域。
+
+> **EN:** Contracts the selection in all directions.
+
+## 用法 Usage
+
+`//inset [-hv] <數量>`
+
+- `<數量>`：要內縮的數量。
+- `[-h]`：表 horizontal，僅收縮水平方向。
+- `[-v]`：表 vertical，僅收縮垂直方向。
+
+> **EN:** `<amount>` to inset. `-h` horizontal only; `-v` vertical only.

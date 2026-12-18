@@ -1,0 +1,14 @@
+# 旗標列表 Flags
+
+- `-a`：表 air。Air
+- `-c`：表 center。Center
+- `-d`：表 default。Default
+- `-e`：表 entity。Entity
+- `-h`：表 horizontal、hollow。Horizontal / hollow
+- `-o`：表 origin。Origin
+- `-p`：表 position。Position
+- `-r`：表 raw。Raw
+- `-s`：表 selection。Selection
+- `-v`：表 vertical。Vertical
+
+> **EN:** Common WorldEdit/FAWE command flags and their meanings.

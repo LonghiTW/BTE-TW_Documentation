@@ -1,0 +1,25 @@
+# //generate
+
+## 描述 Description
+
+根據表達式生成形狀，可縮寫為 `//g`。
+
+> **EN:** Generates shapes from an expression; alias `//g`.
+
+## 用法 Usage
+
+`//g [-hcor] <圖樣> <表達式>`
+
+- `[-h]`：表 hollow，僅生成外殼。
+- `[-c]`：表 center，以選取區的中心作為表達式的原點。
+- `[-o]`：表 origin，以自身位置作為表達式的原點。
+- `[-r]`：表 raw，以遊戲原生的世界座標作為表達式的原點。
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<表達式>`：詳閱 <https://worldedit.enginehub.org/en/latest/usage/other/expressions/>
+
+> **EN:** `-h` hollow; `-c` origin at selection center; `-o` origin at your position; `-r` origin at raw world coordinates. `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern); `<expression>` uses WorldEdit expressions.
+
+## 表達式範例 Expression Examples
+
+- 圓錐（正）Cone: `x^2+z^2<(0.5*(y-1))^2`
+- 圓錐（倒）Inverted cone: `x^2+z^2<(0.5*(y+1))^2`

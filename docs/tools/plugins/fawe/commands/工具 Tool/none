@@ -1,0 +1,13 @@
+# //none
+
+## 描述 Description
+
+解除物品與指令的綁定。
+
+> **EN:** Unbinds the held item from a command.
+
+## 用法 Usage
+
+手持物品（item）後輸入 `/none`。
+
+> **EN:** Hold an item and run `/none`.

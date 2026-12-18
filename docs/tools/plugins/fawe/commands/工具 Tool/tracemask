@@ -1,0 +1,15 @@
+# //tracemask
+
+## 描述 Description
+
+設置筆刷作用範圍的遮罩。預設情況是筆刷碰到空氣以外的第一個方塊就開始作用（包含空氣等判定）；設置追蹤遮罩可以穿透遮罩以外的第一個方塊才開始作用。
+
+> **EN:** Sets a trace mask for the brush. By default, the brush starts at the first non-air block; with a trace mask, it passes through the first block outside the mask before acting.
+
+## 用法 Usage
+
+手持該筆刷後輸入 `/tracemask [遮罩]`。
+
+- `[遮罩]`：見[遮罩 Mask](../../基礎%20Foundation/遮罩%20Mask)，可以設定筆刷碰到哪些方塊才開始作用。
+
+> **EN:** `[mask]`: see [Mask](../../基礎%20Foundation/遮罩%20Mask) to control which blocks the brush starts on.

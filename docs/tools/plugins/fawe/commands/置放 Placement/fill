@@ -1,0 +1,25 @@
+# //fill
+
+## 描述 Description
+
+以自身為球心，生成下半球填充一個洞。
+
+> **EN:** Fills a hole with a lower hemisphere centered on your position.
+
+## 用法 Usage
+
+### `//fill <圖樣> <半徑> [深度]`
+
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：要填充的半徑範圍。
+- `[深度]`：填充半球體的深度，未指定時預設為 1（平面圓形）。指定深度時效果同 `//fillr` 也指定深度。
+
+> **EN:** `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern). `<radius>` is the fill radius. `[depth]` defaults to 1 (a flat circle); specifying depth behaves like `//fillr` with depth.
+
+### `//fillr <圖樣> <半徑> [深度]`
+
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：要填充的半徑範圍。
+- `[深度]`：填充半球體的深度，未指定時預設為半徑（半球體）。指定深度時效果同 `//fill` 也指定深度。
+
+> **EN:** Same as `//fill`, but `[depth]` defaults to the radius (a hemisphere).

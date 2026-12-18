@@ -1,0 +1,11 @@
+# //toggleplace
+
+## 描述 Description
+
+將置放類指令的施放點，切換為自身位置或 `//pos1`（或木斧的左鍵選取）指定的位置。
+
+> **EN:** Toggles the placement origin for placement commands between your position and `//pos1` (left-click selection).
+
+## 用法 Usage
+
+`/toggleplace`

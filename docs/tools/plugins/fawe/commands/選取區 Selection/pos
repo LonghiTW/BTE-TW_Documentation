@@ -1,0 +1,17 @@
+# //pos
+
+## 描述 Description
+
+以玩家下半身或指定座標的位置作為選取點。
+
+> **EN:** Sets selection points at the player's feet or at specified coordinates.
+
+## 用法 Usage
+
+- `//pos1 [座標]`：設為第 1 點（相當於左鍵選取），別名 `//1`（by [Builder's Utilities](../../../builders-utilities.md)）。
+- `//pos2 [座標]`：設為第 2 點（相當於右鍵選取），別名 `//2`（by [Builder's Utilities](../../../builders-utilities.md)）。
+- `[座標]`：`<X>,<Y>,<Z>`。
+
+> **EN:** `//pos1 [coords]` sets point 1, alias `//1`; `//pos2 [coords]` sets point 2, alias `//2`. Coordinates use `<X>,<Y>,<Z>`.
+
+- 參考資料 Reference：[FAWE Selection](<https://intellectualsites.gitbook.io/fastasyncworldedit/basic-commands/selection>)

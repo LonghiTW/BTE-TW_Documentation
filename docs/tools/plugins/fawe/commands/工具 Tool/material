@@ -1,0 +1,15 @@
+# //material
+
+## 描述 Description
+
+變更筆刷的材料，不用重打整串筆刷指令。
+
+> **EN:** Changes the brush's material without retyping the full brush command.
+
+## 用法 Usage
+
+手持該筆刷後輸入 `/material <圖樣>`。
+
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+
+> **EN:** `<pattern>`: the [block pattern](../../基礎%20Foundation/圖樣%20Pattern) to generate.

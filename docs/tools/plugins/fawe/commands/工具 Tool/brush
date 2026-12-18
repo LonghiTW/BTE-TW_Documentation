@@ -1,0 +1,28 @@
+# //brush
+
+## 描述 Description
+
+筆刷，可縮寫為 `/br`。用法為手持物品（item）後輸入指令。
+
+> **EN:** Brush tool, alias `/br`. Hold an item and run the command.
+
+## 用法 Usage
+
+### 圓柱體筆刷 Cylinder Brush
+
+`/br cyl <圖樣> [半徑] [高度]`（可縮寫為 `/br c <圖樣> [半徑] [高度]`）
+
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：正圓柱體的半徑，預設為 2。
+- `[高度]`：圓柱體的高度，未指定時預設為 1（平面圓形）。
+
+> **EN:** Generates a cylinder with the given pattern, radius (default 2), and height (default 1, a flat circle).
+
+### 球體筆刷 Sphere Brush
+
+`/br sphere <圖樣> [半徑]`（可縮寫為 `/br s <圖樣> [半徑]`）
+
+- `<圖樣>`：要生成的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `<半徑>`：球體的半徑，預設為 2。
+
+> **EN:** Generates a sphere with the given pattern and radius (default 2).

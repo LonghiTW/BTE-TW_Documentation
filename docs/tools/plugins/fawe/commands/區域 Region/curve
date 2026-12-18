@@ -1,0 +1,17 @@
+# //curve
+
+## 描述 Description
+
+在選取點間畫曲線，僅適用於多面體（convex）選取器。
+
+> **EN:** Draws a curve between selection points; only works with the convex selector.
+
+## 用法 Usage
+
+`//curve [-h] <圖樣> [粗細]`
+
+- `[-h]`：表 hollow，僅生成外殼。
+- `<圖樣>`：要設置的[方塊圖樣 Pattern](../../基礎%20Foundation/圖樣%20Pattern)。
+- `[粗細]`：曲線的粗細。
+
+> **EN:** `-h` generates a hollow shell. `<pattern>` is the [block pattern](../../基礎%20Foundation/圖樣%20Pattern). `[thickness]` sets the curve thickness.

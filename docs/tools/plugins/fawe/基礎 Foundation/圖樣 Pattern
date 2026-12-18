@@ -1,0 +1,504 @@
+# 圖樣 Pattern
+
+## 簡介 Introduction
+「圖樣」是一項許多WE指令會用到的參數，可以是一種方塊，也可以非常複雜。圖樣決定了在使用指令、工具等操作時，會將哪些方塊設置到世界中。
+
+> **EN:** Many WorldEdit commands take a “pattern” as a parameter. Patterns range from very simple (such as a single block) to very complex. Patterns determine what blocks get set into the world as a command, tool, etc operates.
+## 目錄 Contents
+
+- [方塊圖樣 Block Pattern](#方塊圖樣-block-pattern)
+  - [單一方塊圖樣 Single Block Pattern](#單一方塊圖樣-single-block-pattern)
+  - [隨機狀態圖樣 Random State Pattern](#隨機狀態圖樣-random-state-pattern)
+  - [方塊類別圖樣 Block Category Pattern](#方塊類別圖樣-block-category-pattern)
+  - [種類或狀態應用圖樣 Type or State Applying Pattern](#種類或狀態應用圖樣-type-or-state-applying-pattern)
+  - [種類調換圖樣 Swap Type Pattern](#種類調換圖樣-swap-type-pattern)
+- [複合圖樣 Complex Pattern](#複合圖樣-complex-pattern)
+  - [隨機圖樣 Random Pattern](#隨機圖樣-random-pattern)
+  - [線性排列圖樣 Linear Arrangement Pattern](#線性排列圖樣-linear-arrangement-pattern)
+  - [平面排列圖樣 Planar Arrangement Pattern](#平面排列圖樣-planar-arrangement-pattern)
+  - [空間排列圖樣 Spatial Arrangement Pattern](#空間排列圖樣-spatial-arrangement-pattern)
+- [特殊圖樣 Special Pattern](#特殊圖樣-special-pattern)
+  - [生態域圖樣 Biome Pattern](#生態域圖樣-biome-pattern)
+  - [遮罩圖樣 Mask Pattern](#遮罩圖樣-mask-pattern)
+  - [消元圖樣 Elimination Pattern](#消元圖樣-elimination-pattern)
+  - [緩衝圖樣 Buffer Pattern](#緩衝圖樣-buffer-pattern)
+- [特定圖樣 Specific Pattern](#特定圖樣-specific-pattern)
+  - [物品欄圖樣 Inventory Pattern](#物品欄圖樣-inventory-pattern)
+  - [剪貼簿圖樣 Clipboard Pattern](#剪貼簿圖樣-clipboard-pattern)
+  - [完整剪貼簿圖樣 Full Clipboard Pattern](#完整剪貼簿圖樣-full-clipboard-pattern)
+  - [存在方塊圖樣 Existing Block Pattern](#存在方塊圖樣-existing-block-pattern)
+- [色彩圖樣 Color Pattern](#色彩圖樣-color-pattern)
+  - [指定色彩圖樣 Specify Color Pattern](#指定色彩圖樣-specify-color-pattern)
+  - [飽和化圖樣 Saturate Pattern](#飽和化圖樣-saturate-pattern)
+  - [去飽和圖樣 Desaturate Pattern](#去飽和圖樣-desaturate-pattern)
+  - [色彩平均圖樣 Average Color Pattern](#色彩平均圖樣-average-color-pattern)
+  - [明度圖樣 Value Pattern](#明度圖樣-value-pattern)
+  - [地形漸層圖樣 Terrain Gradient Pattern](#地形漸層圖樣-terrain-gradient-pattern)
+- [雜訊圖樣 Noise Pattern](#雜訊圖樣-noise-pattern)
+  - [珀林雜訊圖樣 Perlin Noise Pattern](#珀林雜訊圖樣-perlin-noise-pattern)
+  - [單體雜訊圖樣 Simplex Noise Pattern](#單體雜訊圖樣-simplex-noise-pattern)
+  - [脊狀多重碎形雜訊圖樣 Ridged Multi-Fractal Noise Pattern](#脊狀多重碎形雜訊圖樣-ridged-multi-fractal-noise-pattern)
+  - [沃羅諾伊雜訊圖樣 Voronoi Noise Pattern](#沃羅諾伊雜訊圖樣-voronoi-noise-pattern)
+- [關聯圖樣 Relation Pattern](#關聯圖樣-relation-pattern)
+  - [偏置圖樣 Offset Pattern](#偏置圖樣-offset-pattern)
+  - [散布圖樣 Spread Pattern](#散布圖樣-spread-pattern)
+  - [固體散布圖樣 Solid Spread Pattern](#固體散布圖樣-solid-spread-pattern)
+
+## 方塊圖樣 Block Pattern
+### 單一方塊圖樣 Single Block Pattern
+* 描述：最基本的圖樣就是單一方塊。方塊ID由[方塊種類](<https://minecraft.fandom.com/zh/wiki/Java%E7%89%88%E6%95%B0%E6%8D%AE%E5%80%BC>)及[方塊狀態](<https://minecraft.fandom.com/zh/wiki/%E6%96%B9%E5%9D%97%E7%8A%B6%E6%80%81?variant=zh-tw>)所組成。未輸入狀態值時，則使用其預設狀態。
+* 用法：`<方塊ID>`
+> <方塊ID>：見[方塊資料格式](方塊資料格式%20Block%20Data%20Format)。
+* 範例：`//set oak_stairs[facing=east,half=top]`
+> 在選取區內設置面朝東方、上部較大的橡木樓梯。
+
+> **EN:** The most basic pattern of just a single block. A block is identified by two parts: the [block type](<https://minecraft.wiki/w/Java_Edition_data_values#IDs>), and additional [block states](<https://minecraft.gamepedia.com/Block_states>). Note that when states are not specified, or if some are left out, the default values will be used for those states.
+> * Usage: `<block id>`
+> > <block id>: Block data format.
+> * Example: `//set oak_stairs[facing=east,half=top]`
+> > Setting a selection to an oak stair block facing east with the bigger part on top.
+
+### 隨機狀態圖樣 Random State Pattern
+* 描述：在每個位置上都隨機選擇該方塊的一種狀態來設置。
+* 用法：`*<方塊種類>`
+> <方塊種類>：方塊資料格式。
+* 範例：`//set *oak_log`
+> 設置隨機朝向的橡木原木。
+
+> **EN:** This pattern will randomly choose between all states for that block for each position.
+> * Usage: `*<block type>`
+> > <block type>: Block data format.
+> * Example: `//set *oak_log`
+> > Setting oak logs facing in random directions.
+
+### 方塊類別圖樣 Block Category Pattern
+* 描述：這個圖樣允許以稱之為「標籤」的方塊類別來設置隨機方塊。標籤可以將多個方塊以一個名稱來分組。Minecraft內置了許多標籤，同時也允許透過資料包來創建和修改標籤。
+* 用法：
+ * `##<標籤>`(預設狀態)
+ * `##*<標籤>`(隨機狀態)
+> <標籤>：資料包中的方塊[標籤](<https://minecraft.fandom.com/zh/wiki/%E6%A0%87%E7%AD%BE>)。
+* 範例：`//set ##*slabs`
+> 在選取區內隨機設置不同種類的半磚，也隨機設置其狀態，包含只有頂部、只有底部、雙層以及浸水與否。
+
+> **EN:** This pattern allows setting random blocks within a block category, often referred to as a “tag”. Tags allow grouping blocks together under a single name. Minecraft comes with many tags inbuilt and also allows creating and modifying tags via data packs.
+> * Usage: 
+>  * `##<tag>`(default state)
+>  * `##*<tag>`(random state)
+> > <tag>: The block [tag](<https://minecraft.fandom.com/wiki/Tag>) in DataPack.
+> * Example: `//set ##*slabs`
+> > Setting the selection to random types of slabs, both top/bottom/double, and waterlogged at random.
+
+### 種類或狀態應用圖樣 Type or State Applying Pattern
+* 描述：這個模式讓你可以設定方塊的種類或狀態，而不會修改其他的屬性。你可以指定一個方塊種類，或是任意數量的狀態。
+* 用法：
+ * `^<方塊種類>`(只改變方塊的種類而不改變狀態)
+ * `^[<方塊狀態>]`(只改變方塊的狀態而不改變種類)
+> <方塊種類>：方塊資料格式。
+> <方塊狀態>：方塊資料格式。
+* 範例：
+`//replace oak_stairs ^acacia_stairs`
+> 將所有橡木樓梯替換為相思木樓梯，同時保持朝向等狀態。
+`//set ^[waterlogged=false]`
+> 移除所有可浸水方塊的水。
+
+> **EN:** This pattern lets you set the type or states of a block without modifying everything else. You can either specify a block type, or any number of states.
+> * Usage: 
+>  * `^<block type>`(to change block type but not states, where applicable)
+>  * `^[<block states>]`(to change block states but not type, where applicable)
+> > <block type>: Block data format.
+> > <block states>: Block data format.
+> * Example:
+> `//replace oak_stairs ^acacia_stairs`
+> > Replacing all oak stairs to acacia stairs, while maintaining orientation, etc.
+> `//set ^[waterlogged=false]`
+> > Removing the water from all waterloggable blocks.
+
+### 種類調換圖樣 Swap Type Pattern
+* 描述：以方塊種類進行調換。
+* 用法：`#swaptype[[輸入]][[輸出]]`
+* 別名：`#typeswap`、`#ts`
+> [輸入]：要被調換的方塊種類。此處為廣義的方塊種類，方塊種類中底線`_`前的字串都可以作為方塊種類。
+> [輸出]：要調換成的方塊種類。注意輸出方塊的種類位階需與輸入相同。
+* 範例：`//set #swaptype[black][blue]`
+> 將方塊種類屬於黑色的方塊調換為藍色的。
+
+> **EN:** Use block type to swap.
+> * Usage: `#swaptype[[input]][[ouput]]`
+> * Aliases: `#typeswap`, `#ts`
+> > [input]: The block type to be swapped. Here, it refers to a broad block types, where the string before the underscore `_` can be considered as the block type.
+> > [output]: The block type to be swapped to. Note the output block type should be at the same level as the input.
+> * Example: `//set #swaptype[black][blue]`
+> > Swap the blocks that belong to the black block type with the blue.
+
+## 複合圖樣 Complex Pattern
+### 隨機圖樣 Random Pattern
+* 描述：可以隨機設置複數圖樣的圖樣。
+* 用法：`[<權重>%]<圖樣>,[<權重>%]<圖樣>,...`
+> <圖樣>：任意圖樣。
+> [<權重>%]：指定每個圖樣所佔的權重。權重是相對比例，並非百分比。
+* 範例：`//set 50%red_wool,10%red_stained_glass`
+> 以5:1的比例在選取區內設置帶有少量玻璃的紅色羊毛。
+
+> **EN:**
+> * Usage: `[<weight>%]<pattern>,[<weight>%]<pattern>,...`
+> > <pattern>: Any pattern.
+> > [<weight>%]: Specified weights for each pattern. Weights are relative to each other, not to 100.
+> * Example: `//set 50%red_wool,10%red_stained_glass`
+> > Setting a selection to mostly red wool, with a small amount of glass at a 5:1 ratio.
+
+### 線性排列圖樣 Linear Arrangement Pattern
+* 描述：從座標原點開始將串列中的圖樣依序進行線性排列。選取區不是一條線時，結果幾乎都會出錯，不如直接用`//stack`。
+* 用法：`#linear[<圖樣串列>]`
+* 別名：`#l`
+> <圖樣串列>：以`,`分隔排序之複數圖樣。
+
+> **EN:** Starting from the origin, sequentially set blocks from a list of patterns. When the selection is not a single line, the results are likely to have issues. It would be better to use `//stack` directly.
+> * Usage: `#linear[<pattern list>]`
+> * Alias: `#l`
+> > <pattern queue>: Multiple patterns sorted and separated by `,`.
+
+### 平面排列圖樣 Planar Arrangement Pattern
+* 描述：從座標原點開始將串列中的圖樣依序朝x、z方向排列，也可以指定圖樣重複個幾次再排到下一個圖樣。
+* 用法：`#linear2d[<圖樣串列>][[x軸尺寸]][[z軸尺寸]]`
+* 別名：`#l2d`
+> <圖樣串列>：以`,`分隔排序之複數圖樣。
+> [尺寸]：在坐標軸上要有幾格寬再排到下一個圖樣。預設值為1。
+* 範例：`//set #l2d[35:0,35:15][1][3]`
+> 如圖所示。
+
+> **EN:** Starting from the origin, use the x,z coordinate to pick a block from the list. It is also possible to specify the number of repetitions of each pattern before moving on to the next one.
+> * Usage: `#linear2d[<pattern list>][[x size]][[z size]]`
+> * Alias: `#l2d`
+> > <pattern queue>: Multiple patterns sorted and separated by `,`.
+> > [Size]: The number of grid spaces required on the coordinate axis before moving to the next pattern. The default value is 1.
+> * Example: `//set #l2d[35:0,35:15][1][3]`
+> > Shown in figure.
+
+### 空間排列圖樣 Spatial Arrangement Pattern
+* 描述：從座標原點開始將串列中的圖樣依序朝x、y、z方向排列，也可以指定圖樣重複個幾次再排到下一個圖樣。
+* 用法：`#linear3d[<圖樣串列>][[x軸尺寸]][[y軸尺寸]][[z軸尺寸]]`或`#l3d[<圖樣串列>][[x軸尺寸]][[y軸尺寸]][[z軸尺寸]]`
+> <圖樣串列>：以`,`分隔排序之複數圖樣。
+> [尺寸]：在坐標軸上要有幾格寬再排到下一個圖樣。預設值為1。
+* 範例：`//set #l3d[35:0,35:15][1][1][3]`
+> 如圖所示。
+
+> **EN:** Starting from the origin, use the x,y,z coordinate to pick a block from the list. It is also possible to specify the number of repetitions of each pattern before moving on to the next one.
+> * Usage: `#linear3d[<pattern list>][[x size]][[y size]][[z size]]` or `#l3d[<pattern list>][[x size]][[y size]][[z size]]`
+> > <pattern queue>: Multiple patterns sorted and separated by `,`.
+> > [Size]: The number of grid spaces required on the coordinate axis before moving to the next pattern. The default value is 1.
+> * Example: `//set #l3d[35:0,35:15][1][1][3]`
+> > Shown in figure.
+
+## 特殊圖樣 Special Pattern
+### 生態域圖樣 Biome Pattern
+* 描述：設置生態域。
+* 用法：`#biome[<生態域ID>]`
+> <生態域ID>：生態域。
+
+> **EN:** Set the biome.
+> * Usage: `#biome[<biome id>]`
+> > <biome id>: Biome.
+
+### 遮罩圖樣 Mask Pattern
+* 描述：根據遮罩決定應用的圖樣。
+* 用法：`#mask[<遮罩>][<成立圖樣>][<否則圖樣>]`
+> <遮罩>：任意遮罩。
+> <成立圖樣>：滿足遮罩條件時應用的圖樣。
+> <否則圖樣>：未滿足遮罩條件時應用的圖樣。
+* 範例：`//set #mask[stone][dirt][#existing]`
+> 相當於`//replace stone dirt`。
+
+> **EN:** Apply a pattern depending on a mask.
+> * Usage: `#mask[<mask>][<pattern-true>][<pattern-false>]`
+> > <mask>: Any mask.
+> > <pattern-true>: Pattern applied when the mask condition is satisfied.
+> > <pattern-false>: Pattern applied when the mask condition is not satisfied.
+> * Example: `//set #mask[stone][dirt][#existing]`
+> > Equal to `//replace stone dirt`.
+
+### 消元圖樣 Elimination Pattern
+* 描述：消去圖樣的坐標軸資訊。
+* 用法：
+ * `#nox[<圖樣>]`(x軸)
+ * `#noy[<圖樣>]`(y軸)
+ * `#noz[<圖樣>]`(z軸)
+* 別名：
+ * `#nx`、`#!x`(x軸)
+ * `#ny`、`#!y`(y軸)
+ * `#nz`、`#!z`(z軸)
+> <圖樣>：任意圖樣。
+* 範例：`#!x[#l2d[pattern][x][z]]`或`#!z[#l2d[pattern][x][z]]`
+> 類似`#l[pattern]`，但可以控制排列方向與寬度。
+
+> **EN:** The pattern will not be provided the axis info.
+> * Usage:
+>  * `#nox[<pattern>]`(x axis)
+>  * `#noy[<pattern>]`(y axis)
+>  * `#noz[<pattern>]`(z axis)
+> * Aliases:
+>  * `#nx`, `#!x`(x axis)
+>  * `#ny`, `#!y`(y axis)
+>  * `#nz`, `#!z`(z axis)
+> > <pattern>: Any pattern.
+> * Example: `#!x[#l2d[pattern][x][z]]` or `#!z[#l2d[pattern][x][z]]`
+> > Similar to `#l[pattern]`, but allows control over the arrangement direction and size.
+
+### 緩衝圖樣 Buffer Pattern
+* 描述：每次使用圖樣時，限制只會置放一次方塊；或使用平面模式，限制只會在xy平面上置放一次方塊。與筆刷搭配可以避免壓住右鍵時連續在同個位置塗抹多次。
+* 用法：
+ * `#buffer[<圖樣>]`(一般模式)
+ * `#buffer2d[<圖樣>]`(平面模式)
+> <圖樣>：任意圖樣。
+* 範例：`//br cyl #buffer[stone,dirt]`
+> 如果使用一般的隨機圖樣(`//br cyl stone,dirt`)，在同個位置按住右鍵時，筆刷會不斷塗抹隨機的石頭與泥土；若加上緩衝圖樣，一個位置就是使用一次圖樣，按住右鍵不會重新生成。但要注意，緩衝圖樣有個條件是「同個位置」，所以如果按住右鍵時也移動鼠標了，或是使用`//br sphere`等會蓋住起始點的筆刷，這些情況還是會繼續生成圖樣。
+
+> **EN:** Only place a block once while a pattern is in use, or only place a block once in a column in planar mode. Use with a brush when you don’t want to apply to the same spot twice.
+> * Usage:
+>  * `#buffer[<pattern>]`(regular mode)
+>  * `#buffer2d[<pattern>]`(planar mode)
+> > <pattern>: Any pattern.
+> * Example: `//br cyl #buffer[stone,dirt]`
+> > If you use a regular random pattern (`//br cyl stone,dirt`) and hold down the right-click at the same spot, the brush will continuously paint random stones and dirt. If you add a buffered pattern, one use of the pattern is applied per spot, and holding down the right mouse button will not generate a new pattern. However, it's important to note that the buffered pattern has a condition of "same spot," so if you move the mouse while holding down the right button or use a brush like `//br sphere` that covers the starting spot, the pattern will continue to paint.
+
+## 特定圖樣 Specific Pattern
+### 物品欄圖樣 Inventory Pattern
+* 描述：將物品欄內的方塊作為圖樣。
+* 用法：
+ * `hand`
+ * `slot[n]`
+> [n]：物品欄槽位的編號。如圖所示。
+
+> **EN:** Use the block in Inventory as a pattern.
+> * Usage: 
+>  * `hand`
+>  * `slot[n]`
+> > [n]: The number of slots in Inventory. Shown in figure.
+
+### 剪貼簿圖樣 Clipboard Pattern
+* 描述：使用剪貼簿中的方塊作為圖樣。你只要手工建造複雜圖樣的一小部份，然後就能用剪貼簿圖樣幫你一遍遍的重複它。
+* 用法：`#clipboard[@[dx,dy,dz]]`
+> [@[dx,dy,dz]：要偏置的相對[座標](<>)。x為東西向，y為高低向，z為南北向。
+* 範例：`//replace #existing #clipboard`
+> 使用左圖的剪貼簿內容來取代山丘的方塊，注意重複層。如圖所示。
+
+> **EN:** Use the blocks in your clipboard as the pattern. This makes it easy to build one part of a repeating complicated pattern by hand, and then repeat it over and over.
+> * Usage: `#clipboard[@[dx,dy,dz]]`
+> > [@[dx,dy,dz]: Relative [coordinate](<>) to offset.
+> * Example: `//replace #existing #clipboard`
+> > Using the clipboard in the left image to replace a hill. Note the repeating layers. Shown in figure.
+
+[來源 Source](<https://worldedit.enginehub.org/en/latest/usage/general/patterns/>)
+
+### 完整剪貼簿圖樣 Full Clipboard Pattern
+* 描述：剪貼簿圖樣會分配剪貼簿中的方塊到選取區中，而完整剪貼簿圖樣則是每個位置都放置出整個剪貼簿中的方塊。
+* 用法：`#fullcopy[<剪貼簿>][[旋轉與否]][[翻轉與否]]`
+> <剪貼簿>：可以是`#clipboard`、[方塊圖檔](<>)或方塊圖檔的資料夾。
+> [旋轉與否]：是否隨機旋轉剪貼簿的內容。(true/false)
+> [翻轉與否]：是否隨機翻轉剪貼簿的內容。(true/false)
+* 範例：`//replace 35:0 #fullcopy[#clipboard]`
+> 如圖所示。放置的位置以複製參考點為主，剪貼簿內的其他方塊則是依照該參考點額外放置的，因此需注意複製參考點的位置。
+
+> **EN:** Different from normal clipboard pattern, this pattern will place your full clipboard at each block.
+> * Usage: `#fullcopy[<clipboard>][[rotate or not]][[flip or not]]`
+> > <clipboard>: It can be either `#clipboard`, [schematic](<>), or a folder containing schematics.
+> > [rotate or not]: Whether to randomly rotate the contents of the clipboard. (true/false)
+> > [flip or not]: Whether to randomly flip the contents of the clipboard. (true/false)
+> * Example: `//replace 35:0 #fullcopy[#clipboard]`
+> > Shown in figure. The placement position is primarily based on the reference of the copied object. Other blocks within the clipboard are placed in addition to that reference. Therefore, it is important to pay attention to the position of the copy reference.
+
+
+### 存在方塊圖樣 Existing Block Pattern
+* 描述：以選取區內非空氣的任何方塊作為圖樣。這個圖樣在多數情況下會被存在方塊遮罩覆蓋。
+* 用法：`#existing`
+
+> **EN:** Use the block that is already there. This pattern is covered by the mask of the same name in most cases.
+> * Usage: `#existing`
+
+## 色彩圖樣 Color Pattern
+### 指定色彩圖樣 Specify Color Pattern
+* 描述：以最接近指定色彩的方塊作為圖樣。
+* 用法：`#color[<紅色度>][<綠色度>][<藍色度>][<Alpha通道>]`
+* 別名：`#colour`
+> <色度>：色彩的純度、飽和度，範圍0~255。
+> <Alpha通道>：即不透明度，範圍0~255，但只有255有效。
+
+> **EN:** Use the block closest to a specific color.
+> * Usage: `#color[<r>][<g>][<b>][<a>]`
+> * Alias: `#colour`
+> > <r>, <g>, <b>: Color saturation, ranging from 0 to 255.
+> > <a>: Alpha channel. Range from 0 to 255, but only 255 is effective.
+
+### 飽和化圖樣 Saturate Pattern
+* 描述：將現存方塊與指定色彩調和。
+* 用法：`#saturate[<紅色度>][<綠色度>][<藍色度>][<Alpha通道>]`
+> <色度>：色彩的純度、飽和度，範圍0~255。
+> <Alpha通道>：即不透明度，範圍0~255，但只有255有效。
+* 範例：`//set #saturate[255][0][120][255]`
+> 如圖所示。
+
+> **EN:** Saturate the existing block with a color
+> * Usage: `#saturate[<r>][<g>][<b>][<a>]`
+> > <r>, <g>, <b>: Color saturation, ranging from 0 to 255.
+> > <a>: Alpha channel. Range from 0 to 255, but only 255 is effective.
+> * Example: `#saturate[255][0][120][255]`
+> > Shown in figure.
+
+[來源 Source](<https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/1944>)
+
+### 去飽和圖樣 Desaturate Pattern
+* 描述：淡化現存方塊色彩的飽和度。
+* 用法：`#desaturate[<百分比>]`
+> <百分比>：淡化百分比。
+
+> **EN:** Desaturated color of the existing block
+> * Usage: `#desaturate[<percent>]`
+> > <percent>: percent of desaturate.
+
+### 色彩平均圖樣 Average Color Pattern
+* 描述：平均現存方塊與指定色彩間的顏色。
+* 用法：`#averagecolor[<紅色度>][<綠色度>][<藍色度>][<Alpha通道>]`
+* 別名：`#averagecolour`
+> <色度>：色彩的純度、飽和度，範圍0~255。
+> <Alpha通道>：即不透明度，範圍0~255，但只有255有效。
+
+> **EN:** Average between the existing block and a color
+> * Usage: `#averagecolor[<r>][<g>][<b>][<a>]`
+> * Alias: `#averagecolour`
+> > <r>, <g>, <b>: Color saturation, ranging from 0 to 255.
+> > <a>: Alpha channel. Range from 0 to 255, but only 255 is effective.
+
+### 明度圖樣 Value Pattern
+* 描述：改變現存方塊的明度。
+* 用法：
+ * `#lighten`(提亮)
+ * `#darken`(加深)
+
+> **EN:** Lighten or darken the existing block.
+> * Usage:
+>  * `#lighten`
+>  * `#darken`
+
+### 地形漸層圖樣 Terrain Gradient Pattern
+* 描述：根據地形坡度變更現存方塊的明度。
+* 用法：`#anglecolor[<距離>]`
+* 別名：`#anglecolour`
+> <距離>：虛擬光源的距離。數值越小明度變化越大。
+* 範例：`//set #anglecolor[5]`
+> 如圖所示。
+
+> **EN:** A darker block based on the existing terrain angle.
+> * Usage: `#anglecolor[<distance>]` 
+> * Alias: `#anglecolour`
+> > <distance>: Distance of the virtual light source. The smaller the distance, the greater the value change.
+> * Example: `//set #anglecolor[5]`
+> > Shown in figure.
+
+
+## 雜訊圖樣 Noise Pattern
+### 珀林雜訊圖樣 Perlin Noise Pattern
+* 描述：以珀林雜訊將方塊隨機化。
+* 用法：`#perlin[<尺度>][<圖樣>]`
+> <尺度>：珀林雜訊的尺度，其決定了團塊的大小，推薦值為10。
+> <圖樣>：任意圖樣。
+* 範例：如圖所示。
+
+> **EN:** Use perlin noise to randomize blocks.
+> * Usage: `#perlin[<scale>][<pattern>]`
+> > <scale>: The scale of perlin noise which decides the size of clumps. Suggested value is 10.
+> > <pattern>: Any pattern.
+> * Example: Shown in figure.
+
+### 單體雜訊圖樣 Simplex Noise Pattern
+* 描述：以單體雜訊將方塊隨機化。
+* 用法：`#simplex[<尺度>][<圖樣>]`
+> <尺度>：單體雜訊的尺度，其決定了團塊的大小，推薦值為10。
+> <圖樣>：任意圖樣。
+* 範例：如圖所示。
+
+> **EN:** Use simplex noise to randomize blocks.
+> * Usage: `#simplex[<scale>][<pattern>]`
+> > <scale>: The scale of simplex noise which decides the size of clumps. Suggested value is 10.
+> > <pattern>: Any pattern.
+> * Example: Shown in figure.
+
+### 脊狀多重碎形雜訊圖樣 Ridged Multi-Fractal Noise Pattern
+* 描述：以脊狀多重碎形雜訊將方塊隨機化。
+* 用法：`#rmf[<尺度>][<圖樣>]`
+> <尺度>：脊狀多重碎形雜訊的尺度，其決定了團塊的大小，推薦值為10。
+> <圖樣>：任意圖樣。
+* 範例：如圖所示。
+
+> **EN:** Use ridged multi-fractal noise to randomize blocks.
+> * Usage: `#rmf[<scale>][<pattern>]`
+> > <scale>: The scale of ridged multi-fractal noise which decides the size of clumps. Suggested value is 10.
+> > <pattern>: Any pattern.
+> * Example: Shown in figure.
+
+### 沃羅諾伊雜訊圖樣 Voronoi Noise Pattern
+* 描述：以沃羅諾伊雜訊將方塊隨機化。
+* 用法：`#voronoi[<尺度>][<圖樣>]`
+> <尺度>：沃羅諾伊雜訊的尺度，其決定了團塊的大小，推薦值為10。
+> <圖樣>：任意圖樣。
+* 範例：如圖所示。
+
+> **EN:** Use voronoi noise to randomize blocks.
+> * Usage: `#voronoi[<scale>][<pattern>]`
+> > <scale>: The scale of voronoi  noise which decides the size of clumps. Suggested value is 10.
+> > <pattern>: Any pattern.
+> * Example: Shown in figure.
+
+[來源 Source](<https://github.com/IntellectualSites/FastAsyncWorldEdit/pull/569>)
+
+## 關聯圖樣 Relation Pattern
+### 偏置圖樣 Offset Pattern
+* 描述：偏置圖樣到指定方位。
+* 用法：`#offset[<圖樣>][<dx>][<dy>][<dz>]`
+> <圖樣>：任意圖樣。
+> <dx>、<dy>、<dz>：相對[座標](<>)。x為東西向，y為高低向，z為南北向。
+
+> **EN:** Offset a pattern.
+> * Usage: `#offset[<pattern>][<dx>][<dy>][<dz>]`
+> > <pattern>: Any pattern.
+> > <dx>, <dy>, <dz>: Relative [coordinates](<>) in Minecraft.
+
+### 散布圖樣 Spread Pattern
+* 描述：將選取區內的方塊以指定圖樣在指定距離的範圍內隨機散布。
+* 用法：
+ * `#spread[<圖樣>][<距離>]`
+ * `#spread[<圖樣>][<dx>][<dy>][<dz>]`
+> <圖樣>：任意圖樣。
+> <距離>：散布範圍的距離。
+> <dx>、<dy>、<dz>：分別指定散布範圍三個軸向的距離。
+* 範例：`//set #spread[water][2][0][2]`
+> 如圖所示。選取區有4格，所以擴散到數量也是4個。
+
+> **EN:** Randomly spread blocks within a specified distance range in the selection using a specified pattern.
+> * Usage:
+>  * `#spread[<pattern>][<distance>]` 
+>  * `#spread[<pattern>][<dx>][<dy>][<dz>]`
+> > <pattern>: Any pattern.
+> > <distance>: The distance of the spreading range.
+> > <dx>, <dy>, <dz>: Specify the distances for spreading along each of the three axes of the range.
+> * Example: `//set #spread[water][2][0][2]`
+> > Shown in figure. There are 4 blocks in the selection, so the number of spreads is also 4.
+
+### 固體散布圖樣 Solid Spread Pattern
+* 描述：將選取區內的方塊以指定的固體方塊圖樣在指定距離的範圍內隨機散布。如果指定圖樣不是固體就不會散布，效果相當於一般的方塊圖樣。
+* 用法：
+ * `#solidspread[<圖樣>][<距離>]`
+ * `#solidspread[<圖樣>][<dx>][<dy>][<dz>]`
+> <圖樣>：任意圖樣。
+> <距離>：散布範圍的距離。
+> <dx>、<dy>、<dz>：分別指定散布範圍三個軸向的距離。
+* 範例：`//set #solidspread[water][2][0][2]`
+> 相當於`//set water`，因為水不是固體。
+
+> **EN:** Randomly spread blocks within a specified distance range in the selection using a specified solid block pattern. If the specified pattern is not solid block, it will not spread, resulting in the same effect as a regular block pattern.
+> * Usage:
+>  * `#solidspread[<pattern>][<distance>]`
+>  * `#solidspread[<pattern>][<dx>][<dy>][<dz>]`
+> > <pattern>: Any pattern.
+> > <distance>: The distance of the spreading range.
+> > <dx>, <dy>, <dz>: Specify the distances for spreading along each of the three axes of the range.
+> * Example: `//set #solidspread[water][2][0][2]`
+> > Equal to `//set water` because water is not a solid.

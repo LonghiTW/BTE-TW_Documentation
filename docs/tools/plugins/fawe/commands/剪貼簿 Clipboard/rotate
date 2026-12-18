@@ -1,0 +1,17 @@
+# //rotate
+
+## 描述 Description
+
+旋轉剪貼簿中的內容。
+
+> **EN:** Rotates the clipboard contents.
+
+## 用法 Usage
+
+`//rotate <y軸角度> [x軸角度] [z軸角度]`
+
+- `<角度>`：繞座標軸以順時針方向旋轉，角度應為 90 度的整數倍。
+
+> **EN:** `<angle>`: clockwise rotation around an axis; must be a multiple of 90°.
+
+> **注 Note:** 請勿以此功能將正建築轉為斜建築。旋轉中心會依照你與副本的相對位置。Do not use this to rotate orthogonal buildings into oblique ones. The rotation center depends on your position relative to the copy.

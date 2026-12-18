@@ -1,0 +1,16 @@
+# //shift
+
+## 描述 Description
+
+偏移選取區域。
+
+> **EN:** Shifts the selection.
+
+## 用法 Usage
+
+`//shift <數量> [方向]`
+
+- `<數量>`：要偏移的數量。
+- `[方向]`：作用的方向，見[座標系統](../../基礎%20Foundation/方向/座標系統)。
+
+> **EN:** `<amount>` to shift. `[direction]` see [Coordinate System](../../基礎%20Foundation/方向/座標系統).
